@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客 - Kj's Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .blog-list {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .blog-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .blog-item:last-child {
+            border-bottom: none;
+        }
+        .blog-item h3 {
+            margin-bottom: 0.5rem;
+        }
+        .blog-item a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        .blog-item a:hover {
+            text-decoration: underline;
+        }
+        .article-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .article-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .article-content h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .article-content h2 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5rem;
+            display: block;
+        }
+        .article-content h3 {
+            color: #555;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .article-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        .article-content ul, .article-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        .article-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        .article-content pre {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .article-content code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+        }
+        .matrix {
+            display: inline-block;
+            background: #f8f9fa;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            margin: 0.5rem 0;
+        }
+        .highlight {
+            background: #e7f3ff;
+            padding: 1rem;
+            border-left: 4px solid #007bff;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#about">关于我</a>
+                <a href="index.html#projects">项目</a>
+                <a href="blog.html">博客</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 0.5rem; display: inline-block; margin-bottom: 2rem;">技术博客</h2>
+            
+            <div class="blog-list">
+                <div class="blog-item">
+                    <h3><a href="article-monad.html">当抽象代数遇见代码：理解类型系统中的幺半群、函子与单子</a></h3>
+                    <p>从幺半群到单子，探索函数式编程背后的代数结构...</p>
+                </div>
+                <div class="blog-item">
+                    <h3><a href="article-linear-algebra-cg.html">线性代数与计算机图形学：变换的数学之美</a></h3>
+                    <p>从向量到4×4矩阵，深入理解图形学背后的数学原理...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 孔杰. All rights reserved.</p>
+    </footer>
+</body>
+</html>

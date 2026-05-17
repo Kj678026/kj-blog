@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线性代数与计算机图形学 - Kj's Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .article-content h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .article-content h2 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5rem;
+            display: block;
+            font-size: 1.4rem;
+        }
+        .article-content h3 {
+            color: #555;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .article-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        .article-content ul, .article-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        .article-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+            color: #444;
+        }
+        .article-content pre {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .article-content code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        .matrix-block {
+            display: inline-block;
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            margin: 1rem 0;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        .highlight {
+            background: #e7f3ff;
+            padding: 1rem;
+            border-left: 4px solid #007bff;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .highlight-title {
+            font-weight: 600;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#about">关于我</a>
+                <a href="index.html#projects">项目</a>
+                <a href="blog.html">博客</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <a href="blog.html" class="nav-back">← 返回博客列表</a>
+        
+        <article class="article-content">
+            <h1>线性代数与计算机图形学：变换的数学之美</h1>
+
+            <h2>一、引言：为什么线性代数是计算机图形学的基石</h2>
+            
+            <p>想想我们在屏幕上看到的任何图形：从最简单的线条到复杂的3D场景，无一不是通过数学变换来实现的。物体的位置、移动、旋转、缩放，乃至于最终的呈现，都离不开线性代数的支持。可以说，不理解线性代数，就无法真正理解图形学的工作原理。</p>
+
+            <p>学习过程中让我感受最深的是：<strong>矩阵不仅仅是一个数学工具，更是连接抽象数学概念与具体图形效果的桥梁</strong>。一个简单的4×4矩阵，就能完整描述物体的空间变换，这种统一性让我对线性代数有了全新的认识。</p>
+
+            <h2>二、核心概念讲解</h2>
+
+            <h3>1. 向量与坐标空间</h3>
+
+            <p>在计算机图形学中，向量是描述点和方向的基本工具。一个3D向量可以表示为 v = (x, y, z)，它既可以代表空间中的一个点，也可以代表一个方向。这种双重身份在图形学中非常有用：作为位置向量时，它描述物体在空间中的位置；作为方向向量时，它描述光线的方向或物体的运动方向。</p>
+
+            <p>坐标空间的概念同样重要。在3D图形中，我们通常会用到多种坐标空间：</p>
+            <ul>
+                <li><strong>对象空间（Object Space）</strong>：物体自身的坐标系</li>
+                <li><strong>世界空间（World Space）</strong>：场景中所有物体的统一坐标系</li>
+                <li><strong>观察空间（View Space）</strong>：从摄像机视角看到的坐标系</li>
+                <li><strong>裁剪空间（Clip Space）</strong>：投影后的坐标系</li>
+                <li><strong>屏幕空间（Screen Space）</strong>：最终显示在屏幕上的像素坐标</li>
+            </ul>
+
+            <p>理解这些坐标空间之间的转换，是掌握3D图形编程的关键。</p>
+
+            <h3>齐次坐标的概念</h3>
+
+            <p>齐次坐标是图形学中一个非常重要的概念。简单来说，齐次坐标就是在原有坐标后面添加一个额外的维度。对于2D点 (x, y)，其齐次坐标为 (x, y, 1)；对于3D点 (x, y, z)，齐次坐标为 (x, y, z, 1)。</p>
+
+            <div class="highlight">
+                <div class="highlight-title">为什么要引入齐次坐标？</div>
+                <p>这是因为<strong>平移变换无法用3×3矩阵表示</strong>，但引入齐次坐标后，我们可以使用4×4矩阵来统一表示所有类型的变换。</p>
+            </div>
+
+            <p>让我们用一个2D例子来说明。假设我们有一个2D点 (x, y)，要平移 (tx, ty) 个单位。使用普通坐标，变换公式是：</p>
+            <p>x' = x + tx</p>
+            <p>y' = y + ty</p>
+            <p>这显然不是线性变换，而是仿射变换。但是引入齐次坐标后，我们可以写成矩阵形式：</p>
+            
+            <div class="matrix-block">
+                | x' |   | 1  0  tx | | x |<br>
+                | y' | = | 0  1  ty | | y |<br>
+                | 1  |   | 0  0  1  | | 1 |
+            </div>
+
+            <p>这样，平移变换就可以用矩阵乘法来表达了！这是一个革命性的进步，因为它意味着我们可以<strong>用统一的矩阵乘法来处理所有类型的变换</strong>。</p>
+
+            <h3>2. 变换矩阵</h3>
+
+            <p>变换矩阵是图形学中最核心的内容之一。让我们逐一推导最常用的几种变换矩阵。</p>
+
+            <h3>平移矩阵</h3>
+            <p>平移是最简单的变换。将点 (x, y, z) 平移 (tx, ty, tz) 后得到 (x+tx, y+ty, z+tz)。对应的4×4变换矩阵为：</p>
+            
+            <div class="matrix-block">
+                | 1  0  0  tx |<br>
+                | 0  1  0  ty |<br>
+                | 0  0  1  tz |<br>
+                | 0  0  0  1  |
+            </div>
+
+            <h3>缩放矩阵</h3>
+            <p>缩放变换可以改变物体的大小。沿各轴的缩放因子分别为 (sx, sy, sz) 时，变换矩阵为：</p>
+            
+            <div class="matrix-block">
+                | sx 0  0  0 |<br>
+                | 0  sy 0  0 |<br>
+                | 0  0  sz 0 |<br>
+                | 0  0  0  1 |
+            </div>
+
+            <p>如果所有缩放因子相同 (sx = sy = sz = s)，就是均匀缩放。</p>
+
+            <h3>旋转矩阵</h3>
+            <p>旋转是图形学中最复杂的变换之一。让我们以绕Z轴旋转为例推导：</p>
+            <p>点 (x, y) 绕原点旋转角度 θ 后，新坐标为：</p>
+            <p>x' = x·cosθ - y·sinθ</p>
+            <p>y' = x·sinθ + y·cosθ</p>
+            
+            <p>对应的矩阵形式：</p>
+            <div class="matrix-block">
+                | cosθ -sinθ 0 0 |<br>
+                | sinθ  cosθ 0 0 |<br>
+                |   0     0  1 0 |<br>
+                |   0     0  0 1 |
+            </div>
+
+            <p>绕X轴和Y轴的旋转矩阵类似，只是三角函数的位置有所不同。有趣的是，旋转矩阵有一个重要性质：<strong>旋转矩阵是正交矩阵，其逆矩阵等于其转置</strong>。这意味着反向旋转只需简单转置矩阵即可。</p>
+
+            <h3>复合变换与矩阵乘法</h3>
+
+            <p>当我们需要对物体依次进行多个变换时，矩阵乘法就派上了用场。注意：<strong>矩阵乘法不满足交换律</strong>，所以变换的顺序很重要！</p>
+
+            <p>例如，对一个三角形依次进行缩放、旋转、平移，组合矩阵为：</p>
+            <p>M = T × R × S</p>
+            
+            <p>这里有一个我的个人理解：<strong>矩阵乘法的顺序决定了变换的"逻辑"顺序</strong>。在代码中虽然我们是右乘（先S，再R，最后T），但从逻辑上看，物体实际上是先缩放、再旋转、最后平移。这就像流水线一样，每个变换依次作用在物体上。</p>
+
+            <h3>举例：三角形的复合变换</h3>
+            <p>假设我们有一个顶点 (1, 0, 0)，依次进行：</p>
+            <ol>
+                <li>缩放 2 倍</li>
+                <li>绕Z轴旋转 90°</li>
+                <li>平移 (1, 1, 0)</li>
+            </ol>
+
+            <p>手动计算：</p>
+            <p>缩放后： (2, 0, 0)</p>
+            <p>旋转后： (0, 2, 0)  // 相当于 (2, 0) 逆时针旋转90度变成 (0, 2)</p>
+            <p>平移后： (1, 3, 0)</p>
+            
+            <p>如果变换顺序不同，最终结果也会完全不同！这提醒我们：在实际编程中一定要特别注意矩阵相乘的顺序。</p>
+
+            <h3>3. 投影变换</h3>
+
+            <p>投影变换是将3D场景转换为2D图像的关键步骤。主要有两种类型：正交投影和透视投影。</p>
+
+            <h3>正交投影（Orthographic Projection）</h3>
+            <p>正交投影是最简单的投影方式，特点是平行线在投影后仍然平行。它就像用正交视图看物体，没有"近大远小"的效果。</p>
+            
+            <p>简单的正交投影矩阵就是简单地"丢弃"Z坐标：</p>
+            <div class="matrix-block">
+                | 1 0 0 0 |<br>
+                | 0 1 0 0 |<br>
+                | 0 0 0 0 |<br>
+                | 0 0 0 1 |
+            </div>
+
+            <p>正交投影主要用于工程制图、CAD软件等场景。</p>
+
+            <h3>透视投影（Perspective Projection）</h3>
+            <p>透视投影更符合人眼观察世界的方式——近大远小，平行线会汇聚到消失点。这是3D游戏和动画中使用的主要投影方式。</p>
+
+            <p>透视投影的核心公式是：</p>
+            <p>x' = x / z</p>
+            <p>y' = y / z</p>
+
+            <p>这意味着物体的x、y坐标会根据其z深度进行缩放，离摄像机越远的物体，看起来越小。</p>
+
+            <h3>透视除法的工作原理</h3>
+            <p>这是图形学中最巧妙的设计之一！让我们深入理解：</p>
+            
+            <p>在齐次坐标中，透视投影矩阵通常将z值写入齐次坐标的w分量：</p>
+            <div class="matrix-block">
+                | f  0  0  0 |<br>
+                | 0  f  0  0 |<br>
+                | 0  0  A  B |<br>
+                | 0  0 -1  0 |
+            </div>
+
+            <p>经过这个矩阵变换后，点的坐标变成 (x', y', z', w)，其中 w = -z（假设摄像机在原点看向-z方向）。</p>
+
+            <div class="highlight">
+                <div class="highlight-title">关键步骤：透视除法</div>
+                <p>GPU在后续处理中会自动执行：x_final = x'/w, y_final = y'/w。这就是在着色器中发生的"透视除法"。它将齐次坐标转换为最终的3D坐标，实现了近大远小的效果。</p>
+            </div>
+
+            <p>这个设计让我感叹不已：<strong>通过巧妙地利用齐次坐标和w分量，我们用简单的矩阵运算实现了复杂的透视效果</strong>。这正是数学之美的体现！</p>
+
+            <h3>4. 实际代码示例</h3>
+
+            <h3>Python/NumPy 演示3D旋转</h3>
+            
+            <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+def create_rotation_matrix_z(theta):
+    """创建绕Z轴旋转的矩阵"""
+    cos_t = np.cos(theta)
+    sin_t = np.sin(theta)
+    return np.array([
+        [cos_t, -sin_t, 0, 0],
+        [sin_t,  cos_t, 0, 0],
+        [0,      0,     1, 0],
+        [0,      0,     0, 1]
+    ])
+
+def create_translation_matrix(tx, ty, tz):
+    """创建平移矩阵"""
+    return np.array([
+        [1, 0, 0, tx],
+        [0, 1, 0, ty],
+        [0, 0, 1, tz],
+        [0, 0, 0, 1]
+    ])
+
+def transform_point(point, matrix):
+    """对点进行矩阵变换"""
+    point_h = np.append(point, 1)  # 转为齐次坐标
+    result = matrix @ point_h
+    return result[:3]
+
+# 定义一个立方体的8个顶点
+cube_vertices = np.array([
+    [0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0],
+    [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]
+])
+
+# 创建变换矩阵：先平移，再旋转
+theta = np.pi / 4  # 45度
+R = create_rotation_matrix_z(theta)
+T = create_translation_matrix(0.5, 0.5, 0)
+M = T @ R  # 先旋转后平移
+
+# 变换所有顶点
+transformed_vertices = np.array([transform_point(v, M) for v in cube_vertices])
+
+print("原始顶点:")
+print(cube_vertices)
+print("\n变换后顶点:")
+print(transformed_vertices)</code></pre>
+
+            <p>运行这段代码，你会看到立方体顶点经过旋转和平移后的新坐标。试着调整参数，你会更直观地理解各个变换的作用。</p>
+
+            <h3>JavaScript Canvas 旋转正方体</h3>
+            
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Rotating Cube&lt;/title&gt;
+&lt;style&gt;canvas { border: 1px solid #333; }&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;canvas id="canvas" width="400" height="400"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const cx = 200, cy = 200;
+
+// 立方体的8个顶点（加上齐次坐标）
+let vertices = [
+    [-50,-50,-50,1], [50,-50,-50,1], [50,50,-50,1], [-50,50,-50,1],
+    [-50,-50, 50,1], [50,-50, 50,1], [50,50, 50,1], [-50,50, 50,1]
+];
+
+// 面（顶点索引）
+const faces = [
+    [0,1,2,3], [4,5,6,7], [0,1,5,4],
+    [2,3,7,6], [0,3,7,4], [1,2,6,5]
+];
+
+function rotateY(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return [
+        [c,0,s,0], [0,1,0,0], [-s,0,c,0], [0,0,0,1]
+    ];
+}
+
+function rotateX(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return [
+        [1,0,0,0], [0,c,-s,0], [0,s,c,0], [0,0,0,1]
+    ];
+}
+
+function multiply(A, B) {
+    return A.map(row => 
+        row.reduce((_, __, j) => 
+            row.reduce((sum, _, k) => sum + B[k][j] * A[A.indexOf(row)][k], 0), 0
+        )
+    );
+}
+
+function transform(v, M) {
+    return M.reduce((acc, row) => 
+        acc + row.reduce((sum, val, i) => sum + val * v[i], 0), 0
+    );
+}
+
+let angle = 0;
+function draw() {
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, 400, 400);
+    
+    const Ry = rotateY(angle);
+    const Rx = rotateX(angle * 0.7);
+    const M = multiply(Ry, Rx);
+    
+    const projected = vertices.map(v => {
+        const t = transform(v, M);
+        return [cx + t[0], cy + t[1]];
+    });
+    
+    ctx.strokeStyle = '#007bff';
+    ctx.lineWidth = 2;
+    faces.forEach(face => {
+        ctx.beginPath();
+        ctx.moveTo(projected[face[0]][0], projected[face[0]][1]);
+        for (let i = 1; i < face.length; i++) {
+            ctx.lineTo(projected[face[i]][0], projected[face[i]][1]);
+        }
+        ctx.closePath();
+        ctx.stroke();
+    });
+    
+    angle += 0.02;
+    requestAnimationFrame(draw);
+}
+draw();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <p>这段代码展示了如何在浏览器中用Canvas绘制一个旋转的立方体。它使用了我们前面学到的旋转矩阵，通过不断更新旋转角度来实现动画效果。</p>
+
+            <h2>三、深入思考（体现个人理解）</h2>
+
+            <h3>为什么4×4矩阵能统一表示所有变换？</h3>
+
+            <p>关键在于<strong>齐次坐标的引入</strong>。在3D空间中：</p>
+            <ul>
+                <li>线性变换（旋转、缩放、剪切）可以用3×3矩阵表示</li>
+                <li>平移是仿射变换，无法用3×3矩阵表示</li>
+            </ul>
+            
+            <p>但引入齐次坐标后，我们把问题"升维"了：原本的3D点变成了4D向量 (x, y, z, 1)。这样：</p>
+            <ul>
+                <li>旋转、缩放：在4×4矩阵的左上角3×3区域实现</li>
+                <li>平移：在4×4矩阵的最后一列实现</li>
+                <li>投影：利用最后一行的特殊设置实现</li>
+            </ul>
+
+            <p>4×4矩阵就像一个"万能变换器"，它统一了所有类型的空间变换。这让我想到：有时候解决问题需要跳出原有的维度，从更高的视角看待问题。这不仅是数学的智慧，也是人生的智慧。</p>
+
+            <h3>矩阵求逆在渲染中的意义</h3>
+
+            <p>矩阵求逆是图形学中一个非常重要的操作。让我说说我的理解：</p>
+            
+            <p><strong>正向变换</strong>：从模型空间 → 世界空间 → 观察空间 → 裁剪空间</p>
+            <p><strong>逆向变换</strong>：有时候我们需要反向操作，比如：</p>
+            <ul>
+                <li>将屏幕上的鼠标点击位置转换回3D空间（用于射线检测）</li>
+                <li>计算物体在世界空间中的实际位置（用于碰撞检测）</li>
+                <li>计算视线从物体反射后的方向（用于光照计算）</li>
+            </ul>
+
+            <p>矩阵求逆的计算成本较高，所以在实时渲染中需要谨慎使用。一个优化技巧是：只计算需要的逆矩阵，而不是预先计算所有可能用到的逆矩阵。</p>
+
+            <h3>GPU如何高效处理矩阵运算</h3>
+
+            <p>现代GPU处理矩阵运算的效率非常高，这主要归功于以下几个设计：</p>
+
+            <p><strong>1. 并行化</strong>：GPU有数千个小型计算单元，可以同时处理大量顶点和像素的矩阵运算。这就是为什么GPU非常适合图形渲染——因为每个顶点和像素的计算相互独立，天然适合并行化。</p>
+
+            <p><strong>2. 专用硬件</strong>：GPU专门为矩阵运算优化，特别是4×4矩阵乘法。很多GPU指令一条就能完成整个矩阵乘法。</p>
+
+            <p><strong>3. SIMD架构</strong>：单指令多数据架构允许GPU用一条指令同时处理多个数据。比如同时计算4个顶点的同一种变换。</p>
+
+            <p><strong>4. 内存访问优化</strong>：GPU对矩阵数据的内存访问模式进行了深度优化，利用局部性和预取等技术提高带宽利用率。</p>
+
+            <p>理解这些底层知识，有助于我们在实际编程中写出更高效的代码。例如，在编写着色器时尽量减少不必要的矩阵求逆，合理安排数据结构以提高内存访问效率。</p>
+
+            <h2>四、总结</h2>
+
+            <p>回顾这篇博客的内容，我们从向量和坐标空间出发，深入探讨了平移、旋转、缩放等变换矩阵的原理，实现了复合变换；然后学习了投影变换，包括正交投影和透视投影的区别；最后通过代码示例和深入思考，加深了对图形学中线性代数应用的理解。</p>
+
+            <p><strong>数学不是枯燥的公式，而是解决实际问题的强大工具</strong>。每当我理解一个新的概念，都会对前人的智慧多一分敬意。从向量到矩阵，从2D到3D，这些看似抽象的数学概念，最终构成了我们在屏幕上看到的精彩世界。</p>
+
+            <p>如果你也是一名正在学习图形学的同学，希望这篇文章能给你一些启发。一起加油！</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Kj. All rights reserved.</p>
+    </footer>
+</body>
+</html>

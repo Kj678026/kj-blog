@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>当抽象代数遇见代码 - Kj's Blog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .article-content h1 {
+            color: #333;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .article-content h2 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 0.5rem;
+            display: block;
+            font-size: 1.4rem;
+        }
+        .article-content h3 {
+            color: #555;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        .article-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        .article-content ul, .article-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        .article-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+            color: #444;
+        }
+        .article-content pre {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .article-content code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+        .highlight {
+            background: #e7f3ff;
+            padding: 1rem;
+            border-left: 4px solid #007bff;
+            margin: 1rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .highlight-title {
+            font-weight: 600;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+        .nav-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .nav-back:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        th {
+            background: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="index.html#about">关于我</a>
+                <a href="index.html#projects">项目</a>
+                <a href="blog.html">博客</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <a href="blog.html" class="nav-back">← 返回博客列表</a>
+        
+        <article class="article-content">
+            <h1>当抽象代数遇见代码：理解类型系统中的幺半群、函子与单子</h1>
+
+            <h2>一、引言：从一个简单问题说起</h2>
+
+            <p>在编程中，我们经常使用 <code>+</code> 运算符。你有没有想过：为什么 <code>1 + 2</code> 和 <code>"Hello " + "World"</code> 都能用同一个符号？表面上看，一个是数字加法，一个是字符串拼接，本质上完全不同。但数学家会说：它们共享着相同的代数结构。</p>
+
+            <p>这种"识别模式"的能力，就是抽象代数的核心价值所在。当我们学会从具体的类型中抽象出共同的代数结构时，一种全新的编程思维方式便打开了。</p>
+
+            <p>在开始之前，让我分享自己的学习感悟：<strong>学习函数式编程的路上，我一度被各种新概念淹没—— functor、monad、applicative...直到我理解了它们背后的代数本质，才恍然大悟。这些看似复杂的概念，其实就是数学中早已被研究透的结构。</strong></p>
+
+            <h2>二、从幺半群开始</h2>
+
+            <h3>代数定义</h3>
+            <p>幺半群（Monoid）是最简单的代数结构之一，它由三部分组成：</p>
+            <ul>
+                <li><strong>集合 S</strong>：一个数据的集合</li>
+                <li><strong>二元运算 ·</strong>：一种"合并"操作</li>
+                <li><strong>单位元 e</strong>：一个"空"的基准值</li>
+            </ul>
+
+            <p>它们必须满足两个法则：</p>
+            <ul>
+                <li><strong>结合律</strong>：(a · b) · c = a · (b · c)</li>
+                <li><strong>单位元</strong>：e · a = a · e = a</li>
+            </ul>
+
+            <div class="highlight">
+                <div class="highlight-title">为什么结合律重要？</div>
+                <p>结合律意味着我们可以任意分组计算而不改变结果。这让并行计算成为可能——无论是从左到右还是从右到左，结果都相同。</p>
+            </div>
+
+            <h3>编程中的对应</h3>
+            
+            <table>
+                <tr>
+                    <th>代数概念</th>
+                    <th>编程对应</th>
+                </tr>
+                <tr>
+                    <td>集合 S</td>
+                    <td>某个类型 T</td>
+                </tr>
+                <tr>
+                    <td>二元运算 ·</td>
+                    <td>combine: (T, T) → T</td>
+                </tr>
+                <tr>
+                    <td>单位元 e</td>
+                    <td>empty: T</td>
+                </tr>
+                <tr>
+                    <td>结合律</td>
+                    <td>combine(a, combine(b, c)) === combine(combine(a, b), c)</td>
+                </tr>
+            </table>
+
+            <h3>实例说明</h3>
+
+            <pre><code>// 数字加法幺半群
+const numberMonoid = {
+  empty: 0,
+  combine: (a: number, b: number) => a + b
+}
+
+// 字符串拼接幺半群
+const stringMonoid = {
+  empty: "",
+  combine: (a: string, b: string) => a + b
+}
+
+// 列表拼接幺半群
+const listMonoid = {
+  empty: [],
+  combine: (a: any[], b: any[]) => [...a, ...b]
+}</code></pre>
+
+            <h3>幺半群的力量</h3>
+
+            <p>一旦定义了幺半群接口，我们就能写出通用函数：</p>
+
+            <pre><code>// 这个函数对任何幺半群都适用
+function fold&lt;T&gt;(monoid: Monoid&lt;T&gt;, list: T[]): T {
+  return list.reduce(monoid.combine, monoid.empty)
+}
+
+// 使用示例
+fold(numberMonoid, [1, 2, 3, 4])      // 10
+fold(stringMonoid, ["a", "b", "c"])   // "abc"
+fold(listMonoid, [[1,2], [3], [4,5]]) // [1,2,3,4,5]</code></pre>
+
+            <div class="highlight">
+                <div class="highlight-title">个人理解</div>
+                <p>抽象代数提供了一种"识别模式"的思维方式。一旦你看到多个类型都满足"可以合并，有个初始值"这个模式，你就能写出高度通用的代码。这正是数学结构赋予程序员的"元认知"能力——<strong>不是学习具体的技巧，而是学习识别模式的能力</strong>。</p>
+            </div>
+
+            <h2>三、进入函子世界</h2>
+
+            <h3>从问题出发</h3>
+            
+            <p>我们有函数 <code>(x: number) => x * 2</code>，但如何应用到：</p>
+            <ul>
+                <li><code>number[]</code>（数组里的每个数）？</li>
+                <li><code>Option&lt;number&gt;</code>（可能为空的值）？</li>
+                <li><code>Promise&lt;number&gt;</code>（异步获取的值）？</li>
+            </ul>
+
+            <p>这些场景看似不同，但有一个共同的模式：我们想在不"拆开"容器的情况下，操作里面的值。</p>
+
+            <h3>代数定义</h3>
+            
+            <p>函子（Functor）是一个容器类型 F&lt;T&gt;，提供 map 操作：</p>
+            <p><code>map: (F&lt;A&gt;, (A) => B) => F&lt;B&gt;</code></p>
+
+            <p>它满足两个法则：</p>
+            <ul>
+                <li><strong>恒等律</strong>：map(fa, x => x) === fa</li>
+                <li><strong>复合律</strong>：map(map(fa, f), g) === map(fa, x => g(f(x)))</li>
+            </ul>
+
+            <h3>实例展示</h3>
+
+            <pre><code>// 数组是函子
+[1, 2, 3].map(x => x * 2)  // [2, 4, 6]
+
+// Option/Maybe 是函子
+class Some&lt;T&gt; { constructor(public value: T) {} }
+class None {}
+type Option&lt;T&gt; = Some&lt;T&gt; | None
+
+function mapOption&lt;A, B&gt;(opt: Option&lt;A&gt;, f: (a: A) => B): Option&lt;B&gt; {
+  if (opt instanceof Some) return new Some(f(opt.value))
+  return new None()
+}
+
+// 使用
+mapOption(new Some(5), x => x * 2)  // Some(10)
+mapOption(new None(), x => x * 2)    // None
+
+// Promise 是函子
+Promise.resolve(42).then(x => x * 2)  // Promise(84)</code></pre>
+
+            <div class="highlight">
+                <div class="highlight-title">关键洞见</div>
+                <p><strong>map 让你在不拆开容器的情况下操作内部值。</strong>这个看似简单的抽象，是函数式编程组合能力的基石。无论是数组、Option 还是 Promise，它们都遵循"把函数穿进去，把包装后的结果拿出来"这个统一模式。</p>
+            </div>
+
+            <h2>四、单子：计算的链条</h2>
+
+            <h3>从实际问题出发</h3>
+
+            <p>想象我们有这样一连串函数：</p>
+            <ul>
+                <li><code>A → Option&lt;B&gt;</code>（可能失败）</li>
+                <li><code>B → Option&lt;C&gt;</code>（可能失败）</li>
+                <li><code>C → Option&lt;D&gt;</code>（可能失败）</li>
+            </ul>
+
+            <p>如果我们用 map 串联，会得到 <code>Option&lt;Option&lt;Option&lt;D&gt;&gt;&gt;</code>——嵌套的 Option！</p>
+
+            <p>我们需要一个方法来优雅地串联这些可能失败的操作，这就是 flatMap（也称为 bind 或 chain）。</p>
+
+            <h3>单子的两个核心操作</h3>
+
+            <pre><code>interface Monad&lt;F&gt; {
+  // 把一个普通值放入容器
+  of: &lt;A&gt;(a: A) => F&lt;A&gt;
+  
+  // 串联：如果 fa 有值，应用 f（f 返回新的容器），然后"展平"
+  flatMap: &lt;A, B&gt;(fa: F&lt;A&gt;, f: (a: A) => F&lt;B&gt;) => F&lt;B&gt;
+}</code></pre>
+
+            <h3>Option 单子实例</h3>
+
+            <pre><code>function flatMapOption&lt;A, B&gt;(
+  opt: Option&lt;A&gt;, 
+  f: (a: A) => Option&lt;B&gt;
+): Option&lt;B&gt; {
+  if (opt instanceof Some) return f(opt.value)
+  return new None()
+}
+
+// 使用场景：一步步解析用户输入
+function parseAge(input: string): Option&lt;number&gt; {
+  const n = parseInt(input)
+  return isNaN(n) ? new None() : new Some(n)
+}
+
+function isAdult(age: number): Option&lt;string&gt; {
+  return age >= 18 ? new Some("成年人") : new None()
+}
+
+// 优雅的链式调用（无需层层 if 判断 null）
+const result = flatMapOption(
+  flatMapOption(new Some("25"), parseAge),
+  isAdult
+)
+// Some("成年人")</code></pre>
+
+            <h3>单子法则（个人理解）</h3>
+
+            <p>单子必须满足三个法则：</p>
+            <ul>
+                <li><strong>左单位元</strong>：flatMap(of(a), f) === f(a)</li>
+                <li><strong>右单位元</strong>：flatMap(m, of) === m</li>
+                <li><strong>结合律</strong>：flatMap(flatMap(m, f), g) === flatMap(m, x => flatMap(f(x), g))</li>
+            </ul>
+
+            <div class="highlight">
+                <div class="highlight-title">个人理解</div>
+                <p>这些法则保证了我们可以安全地重构链式调用。<strong>就像代数中我们可以安全地重新分组运算一样，单子法则让代码重构变得可预测、可证明。</strong>这正是"代数"的真正含义——我们有计算法则，可以进行等式推理。每当我写复杂的链式调用时，这些法则给了我重构代码的信心。</p>
+            </div>
+
+            <h2>五、从代数到编程：你获得了什么</h2>
+
+            <h3>抽象的威力</h3>
+            
+            <p>当你的代码用代数结构表达时，这些结构自带"定理"（如单子法则）：</p>
+            <ul>
+                <li>你可以安全地重构代码，因为等式替换不会改变行为</li>
+                <li>你可以写出通用函数，一次定义，处处使用</li>
+                <li>你可以用数学思维来验证代码的正确性</li>
+            </ul>
+
+            <h3>设计模式的数学根基</h3>
+            
+            <p>有趣的是，很多常见的设计模式本质上就是特定的代数结构：</p>
+            <ul>
+                <li><strong>观察者模式</strong> → 订阅-发布（一种函子）</li>
+                <li><strong>管道模式</strong> → 函数组合</li>
+                <li><strong>建造者模式</strong> → 单子的链式调用</li>
+            </ul>
+
+            <h3>类型驱动开发</h3>
+            
+            <p>一个实用的思维方法：先思考"这个类型应该满足什么代数结构"，然后写出正确的实现。</p>
+
+            <pre><code>// 不用单子：层层嵌套，错误处理散落各处
+function processUser(input: string) {
+  const user = parseUser(input)
+  if (!user) return null
+  const validated = validateUser(user)
+  if (!validated) return null
+  const saved = saveToDb(validated)
+  if (!saved) return null
+  return formatResponse(saved)
+}
+
+// 用单子：错误处理被抽象掉，主逻辑清晰
+function processUser(input: string): Option&lt;Response&gt; {
+  return pipe(
+    new Some(input),
+    flatMapOption(parseUser),
+    flatMapOption(validateUser),
+    flatMapOption(saveToDb),
+    mapOption(formatResponse)
+  )
+}</code></pre>
+
+            <h2>六、总结与延伸阅读</h2>
+
+            <p>抽象代数不是象牙塔里的概念，它是我们日常代码背后的"隐藏秩序"。当我们学会用代数的眼光看代码时：</p>
+            <ul>
+                <li>不再重复发明轮子，而是识别已有的模式</li>
+                <li>不再害怕新概念，而是追问其代数本质</li>
+                <li>不再凭直觉重构，而是有数学保证的等式变换</li>
+            </ul>
+
+            <h3>推荐继续探索</h3>
+            <ul>
+                <li><strong>Foldable</strong>：可折叠的结构</li>
+                <li><strong>Applicative</strong>：函子的升级，支持多参数函数</li>
+                <li><strong>Monad Transformer</strong>：组合多个单子的艺术</li>
+            </ul>
+
+            <h3>推荐书籍</h3>
+            <p>《Category Theory for Programmers》—— Bartosz Milewski 著（免费在线阅读）</p>
+
+            <p>希望这篇文章能给你打开一扇通往函数式编程的窗口。数学不是障碍，而是武器——用它来武装你的代码吧！</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Kj. All rights reserved.</p>
+    </footer>
+</body>
+</html>
